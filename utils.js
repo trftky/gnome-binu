@@ -92,6 +92,11 @@ export class Preferences{
         return this._settings.get_boolean('update-focus');
     }
 
+    isCurrentWorkspaceOnlyEnabled() {
+        // Restrict swap/focus actions to the active workspace
+        return this._settings.get_boolean('current-workspace-only');
+    }
+
     getAnimationDuration() {
         return this._settings.get_int('animate-cursor-duration');
     }

@@ -166,6 +166,23 @@ class PreferencesSettings {
 
         focusGroup.add(changeFocus);
 
+        const currentWorkspaceOnlySwitch = new Gtk.Switch({
+            active: this.schema.get_boolean('current-workspace-only'),
+            valign: Gtk.Align.CENTER
+        });
+        const currentWorkspaceOnlyRow = new Adw.ActionRow({
+            title: _('Restrict actions to the current workspace'),
+            subtitle: _('When enabled, swap and focus updates only consider windows on the active workspace')
+        });
+        currentWorkspaceOnlyRow.add_suffix(currentWorkspaceOnlySwitch);
+        currentWorkspaceOnlyRow.activatable_widget = currentWorkspaceOnlySwitch;
+
+        currentWorkspaceOnlySwitch.connect('notify::active', () => {
+            this.schema.set_boolean('current-workspace-only', currentWorkspaceOnlySwitch.active);
+        });
+
+        focusGroup.add(currentWorkspaceOnlyRow);
+
         this.page.add(cursorGroup);
         this.page.add(focusGroup);
     }

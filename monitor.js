@@ -69,9 +69,13 @@ export class MonitorNavigator {
                 return;
             }
 
+            const activeWorkspace = this.settings.isCurrentWorkspaceOnlyEnabled()
+                ? global.workspace_manager.get_active_workspace()
+                : null;
+            const inWorkspace = win => !activeWorkspace || win.get_workspace() === activeWorkspace;
             const windows = global.get_window_actors().map(actor => actor.meta_window);
-            const windowsOnCurrent = windows.filter(win => win.get_monitor() === currentMonitor);
-            const windowsOnTarget = windows.filter(win => win.get_monitor() === targetMonitor);
+            const windowsOnCurrent = windows.filter(win => win.get_monitor() === currentMonitor && inWorkspace(win));
+            const windowsOnTarget = windows.filter(win => win.get_monitor() === targetMonitor && inWorkspace(win));
 
             for (const win of windowsOnCurrent) {
                 win.move_to_monitor(targetMonitor);
@@ -92,7 +96,10 @@ export class MonitorNavigator {
     }
 
     _focusMostRecentWindowOnMonitor(monitorIndex) {
-        const recentWindows = global.display.get_tab_list(0, null);
+        const workspace = this.settings.isCurrentWorkspaceOnlyEnabled()
+            ? global.workspace_manager.get_active_workspace()
+            : null;
+        const recentWindows = global.display.get_tab_list(0, workspace);
         for (const win of recentWindows) {
             if (!win.minimized && !win.skip_taskbar && win.get_monitor() === monitorIndex) {
                 win.activate(global.get_current_time());

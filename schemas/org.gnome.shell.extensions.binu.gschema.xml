@@ -82,6 +82,12 @@
       <description>Update the focus to the window on the navigated monitor</description>
     </key>
 
+    <key name="current-workspace-only" type="b">
+      <default>true</default>
+      <summary>Restrict actions to the current workspace</summary>
+      <description>When enabled, swap and focus actions only consider windows on the currently active workspace.</description>
+    </key>
+
 
   </schema>
 </schemalist>
